@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   ios:
-    runs-on: macos-26
+    runs-on: macos-15
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -24,7 +24,7 @@ jobs:
             -module-name NovelStudio Sources/NovelStudio/*.swift -o "$app/NovelStudio"
           cp Info.plist "$app/Info.plist"
           plutil -lint "$app/Info.plist"
-          xcrun lipo -verify_arch arm64 "$app/NovelStudio"
+          xcrun lipo "$app/NovelStudio" -verify_arch arm64
           codesign --force --sign - --timestamp=none "$app"
           codesign --verify --strict "$app"
           zip -qr NovelStudio.ipa Payload
