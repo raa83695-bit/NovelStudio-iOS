@@ -1,0 +1,4 @@
+version: 1
+bundleID: studio.novel.reader.poc
+product: NovelStudio
+infoPath: Info.plist

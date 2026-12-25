@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict>
+<key>CFBundleDisplayName</key><string>Novel Studio</string>
+<key>NSLocalNetworkUsageDescription</key><string>الاتصال بخادم الترجمة على جهازك.</string>
+<key>UILaunchScreen</key><dict/>
+<key>CFBundleExecutable</key><string>NovelStudio</string>
+<key>CFBundleName</key><string>NovelStudio</string>
+<key>CFBundleIdentifier</key><string>studio.novel.reader.poc</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>0.1.0</string>
+<key>CFBundleVersion</key><string>1</string>
+<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+<key>MinimumOSVersion</key><string>17.0</string>
+<key>LSRequiresIPhoneOS</key><true/>
+<key>CFBundleSupportedPlatforms</key><array><string>iPhoneOS</string></array>
+<key>UIDeviceFamily</key><array><integer>1</integer></array>
+<key>UISupportedInterfaceOrientations</key><array><string>UIInterfaceOrientationPortrait</string></array>
+</dict></plist>
+

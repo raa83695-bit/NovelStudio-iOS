@@ -1,0 +1,37 @@
+name: iOS
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Compile SwiftUI for iPhone
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          app=Payload/NovelStudio.app
+          mkdir -p "$app"
+          xcrun --sdk iphoneos swiftc -parse-as-library -swift-version 6 \
+            -target arm64-apple-ios17.0 -sdk "$(xcrun --sdk iphoneos --show-sdk-path)" \
+            -module-name NovelStudio Sources/NovelStudio/*.swift -o "$app/NovelStudio"
+          cp Info.plist "$app/Info.plist"
+          plutil -lint "$app/Info.plist"
+          xcrun lipo -verify_arch arm64 "$app/NovelStudio"
+          codesign --force --sign - --timestamp=none "$app"
+          codesign --verify --strict "$app"
+          zip -qr NovelStudio.ipa Payload
+          unzip -t NovelStudio.ipa
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: NovelStudio-local-signing
+          path: NovelStudio.ipa
+          if-no-files-found: error
+          retention-days: 1
